@@ -403,7 +403,12 @@ document.addEventListener('keydown', event => {
   }
 });
 </script>
-<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./teamsport-192.png"><script>
+<style>
+.team-colored .team-head,.team-colored h4{background:var(--team-pale);color:var(--team-text);border-inline-start:5px solid var(--team-tone)}
+.team-colored h4{padding:.35rem .5rem;border-radius:.35rem}
+.appucate-team .app .team-colored .draw-team-head{background:var(--team-pale);color:var(--team-text);border-left:6px solid var(--team-tone);padding:.75rem .85rem}
+.game-team-plan{margin:.75rem 0 0;line-height:1.55}.rotation-rest{padding-top:.4rem}
+</style><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./teamsport-192.png"><script>
 (() => {
   const matchLegacy = params => params.has('join') || params.has('room') ||
     ['player', 'display'].includes(params.get('view'));
@@ -486,11 +491,14 @@ document.addEventListener('keydown', event => {
       <div class="card team-setup-card">
         <h2>Teams erstellen</h2>
         <div class="team-form-grid">
-          <label class="team-control">Aktive pro Team<input type="number" id="teamSize" min="2" max="5" value="3"></label>
-          <label class="team-control">Kleinfelder<input type="number" id="fieldCount" min="1" max="6" value="3"></label>
+          <label class="team-control">Vorgabe<select id="gameTeamMode"><option value="size">Spieler:innen pro Team</option><option value="count">Anzahl Teams</option></select></label>
+          <label class="team-control" id="gameSizeLabel">Aktive pro Team<input type="number" id="teamSize" min="2" max="64" value="3"></label>
+          <label class="team-control hidden" id="gameCountLabel">Anzahl Teams<input type="number" id="gameTeamCount" min="2" max="64" value="4"></label>
+          <label class="team-control">Maximal verfügbare Felder<input type="number" id="fieldCount" min="1" max="32" placeholder="Automatisch"></label>
           <label class="team-control">Rundenzeit<select id="roundMinutes"><option value="3">3 Min</option><option value="4" selected>4 Min</option><option value="5">5 Min</option><option value="6">6 Min</option></select></label>
           <label class="team-control">Einteilung<select id="teamMode"><option value="balanced">Ausgeglichen</option><option value="random">Zufällig</option></select></label>
         </div>
+        <p class="tool-note game-team-plan" id="gameTeamPlan" role="status"></p>
         <button class="primary full" onclick="generateTeams()">Teams und Felder einteilen</button>
         <div class="team-form-block pairing-controls">
           <h3>Paarungen</h3>
@@ -510,7 +518,7 @@ document.addEventListener('keydown', event => {
           <div id="manualPairingRows"></div>
           <button class="blue full" style="margin-top:8px" onclick="applyManualPairings()">Paarungen übernehmen</button>
         </div>
-        <p class="tool-note setup-note">Übrige Personen werden als Wechselspieler:innen eingeteilt.</p>
+        <p class="tool-note setup-note">Auf jedem Feld spielen beide Teams mit gleich vielen Personen. Größere Kader wechseln durch.</p>
       </div>
 
       <div class="card hidden">
@@ -726,6 +734,30 @@ function splitTeams(people, count, { skill = true, gender = false, random = Math
 function wheelTarget(current, index, count, turns = 5) {
   const shift = (360 - (index + 0.5) * 360 / count) % 360;
   return current + turns * 360 + (shift - current % 360 + 360) % 360;
+}
+function planGameTeams(people, mode, amount, fieldLimit2 = null) {
+  if (!Number.isInteger(people) || people < 4) throw Error("F\xFCr ein Spiel brauchst du mindestens vier Anwesende.");
+  if (!Number.isInteger(amount) || amount < 2 || amount > 64) throw Error("Gib eine ganze Zahl zwischen 2 und 64 ein.");
+  if (fieldLimit2 !== null && (!Number.isInteger(fieldLimit2) || fieldLimit2 < 1 || fieldLimit2 > 32)) {
+    throw Error("Das Feldlimit muss zwischen 1 und 32 liegen. Leer bedeutet automatisch.");
+  }
+  const maxTeams = Math.floor(people / 2);
+  if (mode === "count" && amount > maxTeams) throw Error("Bei " + people + " Anwesenden sind bis zu " + maxTeams + " Spielteams mit mindestens zwei Personen m\xF6glich.");
+  const count = mode === "count" ? amount : Math.min(64, Math.max(2, Math.floor(people / amount)), fieldLimit2 === null ? 64 : 2 * fieldLimit2);
+  const fields2 = Math.min(Math.floor(count / 2), fieldLimit2 ?? 32);
+  const active = mode === "size" ? Math.min(amount, Math.floor(people / count)) : Math.floor(people / count);
+  const teamSize = Math.floor(people / count);
+  return { count, fields: fields2, active, smallest: teamSize, largest: Math.ceil(people / count), reserves: people - count * active, waiting: count - fields2 * 2 };
+}
+var hues = [218, 350, 147, 272, 39, 183, 15, 303, 92, 238, 331, 163];
+function teamPaint(index) {
+  const i = Math.max(0, Math.trunc(Number(index) || 0));
+  const hue = hues[i] ?? (i * 137.507764 % 360).toFixed(3);
+  return "--team-tone:hsl(" + hue + " 76% 43%);--team-pale:hsl(" + hue + " 91% 93%);--team-text:hsl(" + hue + " 72% 25%)";
+}
+function gameWheelColor(index, count) {
+  const wheel = ["#155EEF", "#B92365", "#00825B", "#6731C8", "#BC4800", "#006D98", "#A81344", "#4C7800"];
+  return index && index === count - 1 && index % wheel.length === 0 ? "#5933AE" : wheel[index % wheel.length];
 }
 
 // index.mjs
@@ -1070,52 +1102,54 @@ function shuffleArray(arr) {
   }
   return a;
 }
-function teamBalanceScore(candidateTeams) {
-  const avgs = candidateTeams.map((t) => t.length ? t.reduce((sum, s) => sum + (s.skill || 5), 0) / t.length : 0);
-  const mean = avgs.reduce((a, b) => a + b, 0) / (avgs.length || 1);
-  const variance = avgs.reduce((sum, v) => sum + (v - mean) ** 2, 0) / (avgs.length || 1);
-  const sizes = candidateTeams.map((t) => t.length);
-  const sizePenalty = (Math.max(...sizes) - Math.min(...sizes)) * 3;
-  return variance + sizePenalty;
+function fieldLimit() {
+  return $("fieldCount").value.trim() === "" ? null : Number($("fieldCount").value);
 }
-function createRandomBalancedGroups(active, numTeams) {
-  const candidates = [];
-  for (let k = 0; k < 500; k++) {
-    const groups = Array.from({ length: numTeams }, () => []);
-    const shuffled2 = shuffleArray(active);
-    shuffled2.forEach((student, i) => groups[i % numTeams].push(student));
-    candidates.push({ groups, score: teamBalanceScore(groups) });
+function gamePlan(active) {
+  const mode = $("gameTeamMode").value;
+  const amount = Number($(mode === "count" ? "gameTeamCount" : "teamSize").value);
+  return planGameTeams(active.length, mode, amount, fieldLimit());
+}
+function gamePlanText(plan) {
+  const size = plan.smallest === plan.largest ? plan.smallest : plan.smallest + "\u2013" + plan.largest;
+  const details = [plan.count + " Teams \xE0 " + size, plan.fields + (plan.fields === 1 ? " Feld" : " Felder"), plan.active + " Aktive je Team"];
+  if (plan.reserves) details.push(plan.reserves + " Wechsel/Coach insgesamt");
+  if (plan.waiting) details.push(plan.waiting + (plan.waiting === 1 ? " Team pausiert" : " Teams pausieren"));
+  const target = Number($("teamSize").value);
+  if ($("gameTeamMode").value === "size" && plan.active < target) details.push("F\xFCr zwei Teams mit je " + target + " Aktiven fehlen Anwesende");
+  return details.join(" \xB7 ");
+}
+function updateGamePlan() {
+  const count = $("gameTeamMode").value === "count";
+  $("gameSizeLabel").classList.toggle("hidden", count);
+  $("gameCountLabel").classList.toggle("hidden", !count);
+  const active = students.filter((s) => !s.absent);
+  try {
+    $("gameTeamPlan").textContent = gamePlanText(gamePlan(active));
+  } catch (error) {
+    $("gameTeamPlan").textContent = error.message;
   }
-  candidates.sort((a, b) => a.score - b.score);
-  const top = candidates.slice(0, Math.min(20, candidates.length));
-  return top[Math.floor(Math.random() * top.length)].groups;
+}
+function gameFieldCount() {
+  return Math.max(1, Math.min(fieldLimit() || 32, Math.floor(teams.length / 2)));
 }
 window.generateTeams = function() {
   try {
     const active = students.filter((s) => !s.absent);
-    if (active.length < 4) return notify("Zu wenige aktive SuS.", true);
-    const onField = Math.max(2, parseInt($("teamSize")?.value) || 3);
-    const requestedFields = Math.max(1, parseInt($("fieldCount")?.value) || 3);
-    const actualFields = Math.max(1, Math.min(requestedFields, Math.floor(active.length / 4) || 1));
-    const numTeams = actualFields * 2;
-    const mode = $("teamMode")?.value || "balanced";
-    const groups = mode === "balanced" ? createRandomBalancedGroups(active, numTeams) : (() => {
-      const g = Array.from({ length: numTeams }, () => []);
-      shuffleArray(active).forEach((s, i) => g[i % numTeams].push(s));
-      return g;
-    })();
-    teams = groups.map((group, i) => ({ id: makeId(), name: `Team ${i + 1}`, students: group, onFieldSize: onField }));
+    const plan = gamePlan(active);
+    const sorted = $("teamMode").value === "balanced";
+    const original = new Map(active.map((s) => [s.id, s]));
+    const groups = splitTeams(active.map((s) => ({ ...s, level: levelOf(s.skill) })), plan.count, { skill: sorted });
+    teams = groups.map((group, i) => ({ id: makeId(), name: "Team " + (i + 1), students: group.map((s) => original.get(s.id)), onFieldSize: plan.active, colorIndex: i }));
     pairingRound = 0;
-    createFields(actualFields, onField);
+    createFields(plan.fields);
     selectedJoinedFieldId = "";
     renderAll();
     updateJoinFieldSelect();
     pushLiveTeamsAndFields();
-    const hasSubs = teams.some((t) => t.students.length > onField);
-    notify(`${teams.length} Teams neu gemischt und ${fields.length} Kleinfeld(er) erstellt.${hasSubs ? " Wechselspieler:innen sind automatisch zugeteilt." : ""}`);
-  } catch (e) {
-    console.error(e);
-    notify("Teams konnten nicht erstellt werden: " + (e.message || e), true);
+    notify(gamePlanText(plan));
+  } catch (error) {
+    notify(error.message, true);
   }
 };
 function roundRobinPairs(teamList, round) {
@@ -1133,6 +1167,15 @@ function roundRobinPairs(teamList, round) {
     if (a && b) pairs.push([a, b]);
   }
   return pairs;
+}
+function pairSize(a, b) {
+  const first = getTeam(a), second = getTeam(b);
+  return Math.min(first?.students.length || 2, second?.students.length || 2, first?.onFieldSize || 64, second?.onFieldSize || 64);
+}
+function scheduledPairs(round, limit) {
+  const pairs = roundRobinPairs(teams, round);
+  const offset = round % pairs.length;
+  return pairs.slice(offset).concat(pairs.slice(0, offset)).slice(0, limit);
 }
 function newFieldState(index, ta, tb, onField, prior = null) {
   return {
@@ -1156,11 +1199,8 @@ function newFieldState(index, ta, tb, onField, prior = null) {
     updatedAtMs: nowMs()
   };
 }
-function createFields(fieldCount = null, onFieldSize = null) {
-  const fc = fieldCount ?? (parseInt($("fieldCount").value) || 3);
-  const onField = onFieldSize ?? (parseInt($("teamSize")?.value) || 3);
-  const pairs = roundRobinPairs(teams, pairingRound).slice(0, fc);
-  fields = pairs.map((pair, i) => newFieldState(i, pair[0], pair[1], onField, null));
+function createFields(fieldCount) {
+  fields = scheduledPairs(pairingRound, fieldCount).map(([a, b], i) => newFieldState(i, a, b, pairSize(a, b)));
 }
 function currentPairKeys() {
   return new Set(fields.map((f) => [f.teamA, f.teamB].sort().join("|")));
@@ -1178,8 +1218,7 @@ function randomPairs(teamList, fieldCount) {
   return best;
 }
 function applyPairingSet(pairs, message) {
-  const onField = Math.max(2, parseInt($("teamSize")?.value) || 3);
-  fields = pairs.map((pair, i) => newFieldState(i, pair[0], pair[1], onField, fields[i]));
+  fields = pairs.map(([a, b], i) => newFieldState(i, a, b, pairSize(a, b), fields[i]));
   selectedJoinedFieldId = "";
   renderAll();
   updateJoinFieldSelect();
@@ -1198,7 +1237,7 @@ function renderManualPairingRows() {
     box.innerHTML = '<div class="muted">Erst Teams erstellen.</div>';
     return;
   }
-  const fc = Math.max(1, Math.min(parseInt($("fieldCount")?.value) || 3, Math.floor(teams.length / 2)));
+  const fc = gameFieldCount();
   const opts = (selected = "") => teams.map((t) => `<option value="${t.id}" ${t.id === selected ? "selected" : ""}>${escapeHtml(t.name)}</option>`).join("");
   box.innerHTML = Array.from({ length: fc }, (_, i) => {
     const f = fields[i];
@@ -1209,7 +1248,7 @@ function renderManualPairingRows() {
 }
 window.applyManualPairings = function() {
   if (teams.length < 2) return notify("Erst Teams erstellen.", true);
-  const fc = Math.max(1, Math.min(parseInt($("fieldCount")?.value) || 3, Math.floor(teams.length / 2)));
+  const fc = gameFieldCount();
   const pairs = [];
   const used = /* @__PURE__ */ new Set();
   for (let i = 0; i < fc; i++) {
@@ -1224,9 +1263,9 @@ window.applyManualPairings = function() {
   applyPairingSet(pairs, "Manuelle Paarungen \xFCbernommen.");
 };
 window.rotatePairings = function() {
-  if (teams.length < 4) return notify("Erst Teams erstellen.", true);
+  if (teams.length < 2) return notify("Erst Teams erstellen.", true);
   const mode = $("pairingMode")?.value || "random";
-  const fc = Math.max(1, Math.min(parseInt($("fieldCount")?.value) || 3, Math.floor(teams.length / 2)));
+  const fc = gameFieldCount();
   if (mode === "manual") {
     $("manualPairingPanel")?.classList.remove("hidden");
     renderManualPairingRows();
@@ -1237,9 +1276,9 @@ window.rotatePairings = function() {
     applyPairingSet(pairs2, "Teams wurden zuf\xE4llig neu gepaart.");
     return;
   }
-  const maxRounds = Math.max(1, teams.length - 1);
+  const maxRounds = teams.length - (teams.length % 2 === 0 ? 1 : 0);
   pairingRound = (pairingRound + 1) % maxRounds;
-  const pairs = roundRobinPairs(teams, pairingRound).slice(0, fc);
+  const pairs = scheduledPairs(pairingRound, fc);
   applyPairingSet(pairs, `Neue Paarungen im Rundensystem (Runde ${pairingRound + 1} von ${maxRounds}).`);
 };
 async function pushLiveTeamsAndFields() {
@@ -1261,13 +1300,17 @@ function teamRoleHint(t, onField) {
   if (n > onField) return `<div class="muted" style="margin:6px 0 0 0">${onField} auf dem Feld \xB7 ${n - onField} Wechsel/Coach</div>`;
   return `<div class="muted" style="margin:6px 0 0 0">${Math.min(n, onField)} auf dem Feld</div>`;
 }
+function teamPaintFor(t) {
+  if (!t) return "";
+  return teamPaint(Number.isInteger(t.colorIndex) ? t.colorIndex : teams.indexOf(t));
+}
 function renderTeams() {
   if (!teams.length) {
     $("teamsContainer").innerHTML = '<div class="muted">Noch keine Teams eingeteilt.</div>';
     return;
   }
   const onField = Math.max(2, parseInt($("teamSize")?.value) || 3);
-  $("teamsContainer").innerHTML = '<div class="teams">' + teams.map((t) => `<div class="team"><div class="team-head"><span>${escapeHtml(t.name)}</span><span>${t.students.length}</span></div><div style="padding:0 12px">${teamRoleHint(t, t.onFieldSize || onField)}</div><ul>${t.students.map((s) => `<li>${escapeHtml(s.name)}</li>`).join("")}</ul></div>`).join("") + "</div>";
+  $("teamsContainer").innerHTML = '<div class="teams">' + teams.map((t) => `<div class="team team-colored" style="${teamPaintFor(t)}"><div class="team-head"><span>${escapeHtml(t.name)}</span><span>${t.students.length}</span></div><div style="padding:0 12px">${fields.some((f) => f.teamA === t.id || f.teamB === t.id) ? teamRoleHint(t, t.onFieldSize || onField) : '<div class="muted rotation-rest">Pausiert / \xFCbernimmt Coaching</div>'}</div><ul>${t.students.map((s) => `<li>${escapeHtml(s.name)}</li>`).join("")}</ul></div>`).join("") + "</div>";
 }
 function renderFieldsSummary() {
   if (!fields.length) {
@@ -1277,6 +1320,7 @@ function renderFieldsSummary() {
   $("fieldsContainer").innerHTML = '<div class="field-grid">' + fields.map((f) => fieldCardHtml(f, true)).join("") + "</div>";
 }
 function renderAll() {
+  updateGamePlan();
   renderStudents();
   renderTeams();
   renderFieldsSummary();
@@ -1321,12 +1365,12 @@ function fieldCardHtml(f, interactive = true, joined = false) {
           <button class="ghost" ${interactive ? "" : "disabled"} onclick="resetFieldRound('${f.id}')">Reset</button>
         </div>
         <div class="two">
-          <div class="side"><h4>${escapeHtml(a?.name || "Team A")}</h4>${teamRoleHint(a, f.onFieldSize || parseInt($("teamSize")?.value) || 3)}
+          <div class="side team-colored" style="${teamPaintFor(a)}"><h4>${escapeHtml(a?.name || "Team A")}</h4>${teamRoleHint(a, f.onFieldSize || parseInt($("teamSize")?.value) || 3)}
             ${adaptiveRulesEnabled ? obsSelects(f.id, f.teamA, "domA", "War oft beteiligt", "War auch oft beteiligt") : ""}
             ${adaptiveRulesEnabled ? obsSelects(f.id, f.teamA, "lowA", "Kam wenig ins Spiel", "Kam auch wenig ins Spiel") : ""}
             <div class="row" style="margin-top:8px"><button class="small" ${interactive ? "" : "disabled"} onclick="changeScore('${f.id}','A',1)">Tor +</button><button class="small" ${interactive ? "" : "disabled"} onclick="changeScore('${f.id}','A',-1)">Tor \u2212</button></div>
           </div>
-          <div class="side"><h4>${escapeHtml(b?.name || "Team B")}</h4>${teamRoleHint(b, f.onFieldSize || parseInt($("teamSize")?.value) || 3)}
+          <div class="side team-colored" style="${teamPaintFor(b)}"><h4>${escapeHtml(b?.name || "Team B")}</h4>${teamRoleHint(b, f.onFieldSize || parseInt($("teamSize")?.value) || 3)}
             ${adaptiveRulesEnabled ? obsSelects(f.id, f.teamB, "domB", "War oft beteiligt", "War auch oft beteiligt") : ""}
             ${adaptiveRulesEnabled ? obsSelects(f.id, f.teamB, "lowB", "Kam wenig ins Spiel", "Kam auch wenig ins Spiel") : ""}
             <div class="row" style="margin-top:8px"><button class="small" ${interactive ? "" : "disabled"} onclick="changeScore('${f.id}','B',1)">Tor +</button><button class="small" ${interactive ? "" : "disabled"} onclick="changeScore('${f.id}','B',-1)">Tor \u2212</button></div>
@@ -2290,6 +2334,7 @@ function editGroupMode() {
   $("groupAmountLabel").firstChild.nodeValue = $("groupMode").value === "size" ? "Maximale Teamgr\xF6\xDFe" : "Anzahl Teams";
 }
 $("groupMode").addEventListener("change", editGroupMode);
+for (const id of ["gameTeamMode", "teamSize", "gameTeamCount", "fieldCount"]) $(id).addEventListener("input", updateGamePlan);
 var teamColors = ["koralle", "blau", "salbei", "violett", "ocker", "petrol", "pflaume", "grau"];
 var drawPending = false;
 function showDraw(output, groups) {
@@ -2297,8 +2342,8 @@ function showDraw(output, groups) {
   deck.className = "teams draw-teams";
   groups.forEach((g, i) => {
     const card = document.createElement("section");
-    card.className = "team draw-team";
-    card.dataset.teamColor = teamColors[i % teamColors.length];
+    card.className = "team draw-team team-colored";
+    card.style.cssText = teamPaint(i);
     card.style.setProperty("--reveal-delay", Math.min(i, 8) * 55 + "ms");
     const h = document.createElement("h3");
     h.className = "team-head draw-team-head";
@@ -2370,7 +2415,6 @@ var wheelConfig = "appucate_wheel_options_v1";
 var canvas = $("wheelCanvas");
 var ctx = canvas.getContext("2d");
 var won = /* @__PURE__ */ new Set();
-var palette = ["#465d45", "#823e33", "#344d69", "#594967", "#806029", "#315b55", "#8a455f"];
 var wheelList = [];
 var parts = [];
 var angle = 0;
@@ -2400,7 +2444,7 @@ function paintWheel(list, a) {
     ctx.moveTo(0, 0);
     ctx.arc(0, 0, r, i * step, (i + 1) * step);
     ctx.closePath();
-    ctx.fillStyle = list.length ? palette[i % palette.length] : "#d8d1c5";
+    ctx.fillStyle = list.length ? gameWheelColor(i, n) : "#d8d1c5";
     ctx.fill();
     ctx.strokeStyle = "#fffdf8";
     ctx.lineWidth = 2;
