@@ -1,0 +1,348 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Datenschutz · Appucate</title><style>:root{color-scheme:light;--paper:#f5f2ea;--surface:#fffdf7;--ink:#252722;--muted:#565b50;--line:#d5d4c8;--accent:#315645;--radius:1.05rem;--font:Montserrat,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box} .suite,.suite-nav{font-family:var(--font);color:var(--ink)} .suite{margin:0;background:var(--paper)} .suite :focus-visible,.suite-nav :focus-visible{outline:3px solid #86522b;outline-offset:3px}
+.suite-nav{background:var(--surface);border-bottom:1px solid var(--line);position:relative;z-index:5}.suite-nav-inner{max-width:76rem;margin:auto;padding:.65rem clamp(1rem,4vw,2.4rem);display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap}
+.suite-wordmark{font-size:1.38rem;letter-spacing:-.07em;font-weight:850;color:var(--ink);text-decoration:none}.suite-wordmark span{color:#973f2b}.suite-links{display:flex;gap:.2rem .3rem;flex-wrap:wrap}.suite-links a{font-size:.875rem;display:inline-flex;align-items:center;min-height:44px;padding:.3rem .6rem;border-radius:.5rem;color:var(--ink);text-decoration:none;font-weight:650}.suite-links a:hover,.suite-links a[aria-current]{background:#e8e8dd}
+.suite-footer{font-family:var(--font);max-width:76rem;margin:auto;padding:1.6rem clamp(1rem,4vw,2.4rem);color:var(--muted);font-size:.875rem;display:flex;gap:.45rem 1.4rem;flex-wrap:wrap;justify-content:space-between}.suite-footer nav{display:flex;gap:.9rem;flex-wrap:wrap}.suite-footer a{color:inherit;text-underline-offset:.2em}.suite-legal{max-width:52rem;margin:auto;padding:2rem clamp(1rem,4vw,2.4rem);line-height:1.58}.suite-legal h1{font-size:clamp(2rem,7vw,3.8rem);letter-spacing:-.06em;line-height:1.07}.suite-legal h2{margin-bottom:.2em}.suite-legal p{margin-top:.25em}.suite-legal .draft{background:#f0e5c9;border-left:4px solid #86522b;padding:.75rem 1rem}
+:root{--font:system-ui,sans-serif;--paper:#f4f1e8;--surface:#fffdf8;--ink:#1e1e1c;--coral:#ff6b4a;--accent:#833922;--line:#d8d1c5}
+.suite-logo{display:block;width:8.5rem;height:auto}.app-icon{display:inline-block;object-fit:contain;flex:none;vertical-align:middle;border-radius:20%}.suite-nav-inner>a[href="./"]:not(.suite-wordmark){color:var(--ink)}.compare{padding-block:1.75rem}.compare>div{display:flex;flex-wrap:wrap;gap:1.3rem}.compare figure{margin:0;color:var(--muted);font-size:.875rem}
+</style><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bWxuczppbmtzY2FwZT0iaHR0cDovL3d3dy5pbmtzY2FwZS5vcmcvbmFtZXNwYWNlcy9pbmtzY2FwZSIgdmVyc2lvbj0iMS4xIiB2aWV3Qm94PSIxNDEgMTQxIDUyOCA1MjgiPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwXzEiPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCguMjQsMCwwLC4yNCwwLDApIiBkPSJNMCAwSDMzNzVWMzM3NUgwWiIgY2xpcC1ydWxlPSJldmVub2RkIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcF8yIj4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoLjI0LDAsMCwuMjQsMCwwKSIgZD0iTTAgMEgzMzc1VjMzNzVIMFoiIGNsaXAtcnVsZT0iZXZlbm9kZCIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXBfMyI+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KC4yNCwwLDAsLjI0LDAsMCkiIGQ9Ik0wIDBIMzM3NVYzMzc1SDBaIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcF80Ij4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoLjI0LDAsMCwuMjQsMCwwKSIgZD0iTTAgMEgzMzc1VjMzNzVIMFoiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwXzUiPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCguMjQsMCwwLC4yNCwwLDApIiBkPSJNNTkxLjMzMTY5IDU4OS45OTE5SDI3ODMuNjY4NVYyNzkwLjg5MjRINTkxLjMzMTY5WiIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXBfNiI+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KC4yNCwwLDAsLjI0LDAsMCkiIGQ9Ik05MDAuNzA2NjkgNTg5Ljk5MTlIMjQ3NC4yOTM1QzI2NDUuMTU2MyA1ODkuOTkxOSAyNzgzLjY2ODUgNzI4LjUwMzggMjc4My42Njg1IDg5OS4zNjY5VjI0NzUuNjMzQzI3ODMuNjY4NSAyNjQ2LjQ5NjQgMjY0NS4xNTYzIDI3ODUuMDA4NCAyNDc0LjI5MzUgMjc4NS4wMDg0SDkwMC43MDY2OUM3MjkuODQzNTkgMjc4NS4wMDg0IDU5MS4zMzE2OSAyNjQ2LjQ5NjQgNTkxLjMzMTY5IDI0NzUuNjMzVjg5OS4zNjY5QzU5MS4zMzE2OSA3MjguNTAzOCA3MjkuODQzNTkgNTg5Ljk5MTkgOTAwLjcwNjY5IDU4OS45OTE5WiIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXBfNyI+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KC4yNCwwLDAsLjI0LDE0MS44NCwxNDEuMzYpIiBkPSJNMCAwSDIxOTNWMjE5N0gwWiIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXBfOCI+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KC4yNCwwLDAsLjI0LDAsMCkiIGQ9Ik0yMjkwLjA0MTMgMjA0Ni45OTgySDI1NDYuMjkxM1YyMzAzLjI0OEgyMjkwLjA0MTNaIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwXzkiPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCguMjQsMCwwLC4yNCwwLDApIiBkPSJNMCAwSDMzNzVWMzM3NUgwWiIgY2xpcC1ydWxlPSJldmVub2RkIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcF8xMCI+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KC4yNCwwLDAsLjI0LDE5NC42NCw3MS41MikiIGQ9Ik0wIDBIMTQzM1YyNzk2SDBaIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiLz4KPC9jbGlwUGF0aD4KPHBhdGggaWQ9ImZvbnRfMTFfNjgiIGQ9Ik0uMDk1MDAxMjIgLjA2MzQ5MTgyQy4wNDY5OTcwNyAuMTE1ODI5NDcgLjAyMjk5NDk5NiAuMTc5OTk3NzYgLjAyMjk5NDk5NiAuMjU1OTk2NyAuMDIyOTk0OTk2IC4zMzE5OTU2NSAuMDQ2OTk3MDcgLjM5NjMyNjcgLjA5NTAwMTIyIC40NDg5ODk4OCAuMTQzMDA1MzcgLjUwMTY2MzIgLjIwNDAwNDkzIC41Mjc5OTk5IC4yNzc5OTk4OSAuNTI3OTk5OSAuMzQ2MDAzMiAuNTI3OTk5OSAuNDAyMDAyOTcgLjUwNjY2ODEgLjQ0NTk5OTE2IC40NjQwMDQ1M1YuNTEzMDAwNUguNjIzMDAxMVYwSC40NDc5OTgwNlYuMDU3OTk4NjU5SC40NDU5OTkxNkMuNDAyMDAyOTcgLjAwOTMzMzI5MyAuMzQ2MDAzMi0uMDE0OTk5MzkgLjI3Nzk5OTg5LS4wMTQ5OTkzOSAuMjA0MDA0OTMtLjAxNDk5OTM5IC4xNDMwMDUzNyAuMDExMTY0MzQ4IC4wOTUwMDEyMiAuMDYzNDkxODJNLjI0NTQ5ODY2IC4zNDMwMDIzM0MuMjIyNDk4NTggLjMyMDMzNzkzIC4yMTA5OTg1NCAuMjkxMzM2MDcgLjIxMDk5ODU0IC4yNTU5OTY3IC4yMTA5OTg1NCAuMjIwNjY3NTMgLjIyMTk5NTA0IC4xOTE4MzM1IC4yNDM5ODgwNCAuMTY5NDk0NjMgLjI2NTk5MTIgLjE0NzE2NTk0IC4yOTQ5OTMwOCAuMTM2MDAxNTkgLjMzMDk5MzY2IC4xMzYwMDE1OSAuMzY1NjYxNjMgLjEzNjAwMTU5IC4zOTQxNTk5NSAuMTQ3MzMzNzkgLjQxNjQ4ODY2IC4xNjk5OTgxNyAuNDM4ODI3NSAuMTkyNjYyNTUgLjQ0OTk5Njk2IC4yMjEzMjg3NCAuNDQ5OTk2OTYgLjI1NTk5NjcgLjQ0OTk5Njk2IC4yOTEzMzYwNyAuNDM4NDk2OTMgLjMyMDMzNzkzIC40MTU0OTY4NCAuMzQzMDAyMzMgLjM5MjQ5Njc0IC4zNjU2NjY3MyAuMzY0MzI5IC4zNzY5OTg5IC4zMzA5OTM2NiAuMzc2OTk4OSAuMjk2OTk3MDggLjM3Njk5ODkgLjI2ODQ5ODc2IC4zNjU2NjY3MyAuMjQ1NDk4NjYgLjM0MzAwMjMzWiIvPgo8L2RlZnM+CjxnPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcF8xKSI+Cgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwXzIpIj4KCjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXBfMykiPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcF80KSI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwXzUpIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXBfNikiPgo8Zz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXBfNykiPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgyLjA1NTMxNTYsMCwwLDIuMDU1MzE1NiwxNDEuOTE5NiwxNDEuNTk4MDYpIiBkPSJNMCAwSDI1NlYyNTZIMFoiIGZpbGw9IiNmZjZiNGEiLz4KPC9nPgo8L2c+CjwvZz4KPC9nPgo8L2c+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXBfOCkiPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgzLjA3NSwwLDAsMy4wNzUsNTQ5LjYwOTg5LDQ5MS4yNzk1NSkiIGQ9Ik0yMCAxMEMyMC4wMDAwMDIgMTAuMzI3NTEzIDE5Ljk4Mzk1IDEwLjY1NDIzNyAxOS45NTE4NDggMTAuOTgwMTcxIDE5LjkxOTc0NSAxMS4zMDYxMDYgMTkuODcxNzQ1IDExLjYyOTY4MyAxOS44MDc4NSAxMS45NTA5MDIgMTkuNzQzOTU2IDEyLjI3MjEyMSAxOS42NjQ0NzUgMTIuNTg5NDM2IDE5LjU2OTQwMyAxMi45MDI4NDUgMTkuNDc0MzMgMTMuMjE2MjU1IDE5LjM2NDEyNyAxMy41MjQyNTEgMTkuMjM4NzkzIDEzLjgyNjgzMyAxOS4xMTM0NTkgMTQuMTI5NDE1OSAxOC45NzM1OTkgMTQuNDI1MTI3IDE4LjgxOTIxIDE0LjcxMzk2NyAxOC42NjQ4MjIgMTUuMDAyODA4IDE4LjQ5NjY0OSAxNS4yODMzODYgMTguMzE0NjkyIDE1LjU1NTcwMSAxOC4xMzI3MzcgMTUuODI4MDE4IDE3LjkzNzg3NCAxNi4wOTA3NjIgMTcuNzMwMTAzIDE2LjM0MzkzMiAxNy41MjIzMzIgMTYuNTk3MTA0IDE3LjMwMjY1MyAxNi44Mzk0ODIgMTcuMDcxMDY2IDE3LjA3MTA2NiAxNi44Mzk0ODIgMTcuMzAyNjUzIDE2LjU5NzEwNCAxNy41MjIzMzIgMTYuMzQzOTMyIDE3LjczMDEgMTYuMDkwNzYyIDE3LjkzNzg3NCAxNS44MjgwMTcgMTguMTMyNzM3IDE1LjU1NTcgMTguMzE0NjkyIDE1LjI4MzM4NSAxOC40OTY2NDkgMTUuMDAyODA4IDE4LjY2NDgyMiAxNC43MTM5NjcgMTguODE5MjEgMTQuNDI1MTI3IDE4Ljk3MzU5OSAxNC4xMjk0MTU5IDE5LjExMzQ1OSAxMy44MjY4MzMgMTkuMjM4NzkzIDEzLjUyNDI1MSAxOS4zNjQxMjcgMTMuMjE2MjU1IDE5LjQ3NDMzIDEyLjkwMjg0NSAxOS41Njk0MDMgMTIuNTg5NDM2IDE5LjY2NDQ3NSAxMi4yNzIxMjEgMTkuNzQzOTU2IDExLjk1MDkwMiAxOS44MDc4NSAxMS42Mjk2ODMgMTkuODcxNzQ1IDExLjMwNjEwNiAxOS45MTk3NDUgMTAuOTgwMTcxIDE5Ljk1MTg0OCAxMC42NTQyMzcgMTkuOTgzOTUgMTAuMzI3NTEzIDIwIDEwIDIwIDkuNjcyNDg4IDIwIDkuMzQ1NzY0IDE5Ljk4Mzk1IDkuMDE5ODI5IDE5Ljk1MTg0OCA4LjY5Mzg5MyAxOS45MTk3NDUgOC4zNzAzMTYgMTkuODcxNzQ1IDguMDQ5MDk2IDE5LjgwNzg1IDcuNzI3ODc3IDE5Ljc0Mzk1NiA3LjQxMDU2MyAxOS42NjQ0NzUgNy4wOTcxNTI5IDE5LjU2OTQwMyA2Ljc4Mzc0MyAxOS40NzQzMyA2LjQ3NTc0NyAxOS4zNjQxMjcgNi4xNzMxNjUgMTkuMjM4NzkzIDUuODcwNTgzIDE5LjExMzQ1OSA1LjU3NDg3MjcgMTguOTczNTk5IDUuMjg2MDMyOSAxOC44MTkyMSA0Ljk5NzE5MjYgMTguNjY0ODIyIDQuNzE2NjE0IDE4LjQ5NjY0OSA0LjQ0NDI5NzUgMTguMzE0NjkyIDQuMTcxOTgxIDE4LjEzMjczNyAzLjkwOTIzNzIgMTcuOTM3ODc0IDMuNjU2MDY3IDE3LjczMDEwMyAzLjQwMjg5NjUgMTcuNTIyMzMyIDMuMTYwNTE4MiAxNy4zMDI2NTMgMi45Mjg5MzIgMTcuMDcxMDY2IDIuNjk3MzQ2IDE2LjgzOTQ4MiAyLjQ3NzY2NyAxNi41OTcxMDQgMi4yNjk4OTU2IDE2LjM0MzkzMiAyLjA2MjEyMzggMTYuMDkwNzYyIDEuODY3MjU5OSAxNS44MjgwMTcgMS42ODUzMDM3IDE1LjU1NTcgMS41MDMzNDc2IDE1LjI4MzM4NSAxLjMzNTE3NTUgMTUuMDAyODA4IDEuMTgwNzg3MyAxNC43MTM5NjcgMS4wMjYzOTkgMTQuNDI1MTI3IC44ODY1MzgxIDE0LjEyOTQxNTkgLjc2MTIwNDU3IDEzLjgyNjgzMyAuNjM1ODcxMDggMTMuNTI0MjUxIC41MjU2Njg0IDEzLjIxNjI1NSAuNDMwNTk2NiAxMi45MDI4NDUgLjMzNTUyNDggMTIuNTg5NDM2IC4yNTYwNDE2NiAxMi4yNzIxMjEgLjE5MjE0NzE3IDExLjk1MDkwMiAuMTI4MjUyNjkgMTEuNjI5NjgzIC4wODAyNTQ1NTggMTEuMzA2MTA2IC4wNDgxNTI3MyAxMC45ODAxNzEgLjAxNjA1MDkwOSAxMC42NTQyMzcgMCAxMC4zMjc1MTMgMCAxMCAwIDkuNjcyNDg4IC4wMTYwNTA5MDkgOS4zNDU3NjQgLjA0ODE1MjczIDkuMDE5ODI5IC4wODAyNTQ1NTggOC42OTM4OTMgLjEyODI1MjY5IDguMzcwMzE2IC4xOTIxNDcxNyA4LjA0OTA5NiAuMjU2MDQxNjYgNy43Mjc4NzcgLjMzNTUyNDggNy40MTA1NjMgLjQzMDU5NjU3IDcuMDk3MTUyOSAuNTI1NjY4NCA2Ljc4Mzc0MyAuNjM1ODcxMDggNi40NzU3NDcgLjc2MTIwNDU3IDYuMTczMTY1IC44ODY1MzgxIDUuODcwNTgzIDEuMDI2Mzk5IDUuNTc0ODcyNyAxLjE4MDc4NzIgNS4yODYwMzI5IDEuMzM1MTc1NCA0Ljk5NzE5MjYgMS41MDMzNDc1IDQuNzE2NjE0IDEuNjg1MzAzNiA0LjQ0NDI5NzUgMS44NjcyNTk5IDQuMTcxOTgxIDIuMDYyMTIzOCAzLjkwOTIzNzIgMi4yNjk4OTU2IDMuNjU2MDY3IDIuNDc3NjY3IDMuNDAyODk2NSAyLjY5NzM0NiAzLjE2MDUxODIgMi45Mjg5MzIgMi45Mjg5MzIgMy4xNjA1MTgyIDIuNjk3MzQ2IDMuNDAyODk2NSAyLjQ3NzY2NyAzLjY1NjA2NjcgMi4yNjk4OTU2IDMuOTA5MjM3MiAyLjA2MjEyMzggNC4xNzE5ODEgMS44NjcyNTk5IDQuNDQ0Mjk3NSAxLjY4NTMwMzcgNC43MTY2MTQgMS41MDMzNDc2IDQuOTk3MTkyNiAxLjMzNTE3NTUgNS4yODYwMzIgMS4xODA3ODczIDUuNTc0ODcyIDEuMDI2Mzk5IDUuODcwNTgzIC44ODY1MzgxIDYuMTczMTY1IC43NjEyMDQ1NyA2LjQ3NTc0NyAuNjM1ODcxMDggNi43ODM3NDMgLjUyNTY2ODQgNy4wOTcxNTI5IC40MzA1OTY2IDcuNDEwNTYzIC4zMzU1MjQ4IDcuNzI3ODc3IC4yNTYwNDE2NiA4LjA0OTA5NiAuMTkyMTQ3MTcgOC4zNzAzMTYgLjEyODI1MjY5IDguNjkzODkzIC4wODAyNTQ1NTggOS4wMTk4MjkgLjA0ODE1MjczIDkuMzQ1NzY0IC4wMTYwNTA5MDkgOS42NzI0ODggMCAxMCAwIDEwLjMyNzUxMyAwIDEwLjY1NDIzNyAuMDE2MDUwOTA5IDEwLjk4MDE3MSAuMDQ4MTUyNzMgMTEuMzA2MTA2IC4wODAyNTQ1NTggMTEuNjI5NjgzIC4xMjgyNTI2OSAxMS45NTA5MDIgLjE5MjE0NzE3IDEyLjI3MjEyMSAuMjU2MDQxNjYgMTIuNTg5NDM2IC4zMzU1MjQ4IDEyLjkwMjg0NSAuNDMwNTk2NTcgMTMuMjE2MjU1IC41MjU2Njg0IDEzLjUyNDI1MSAuNjM1ODcxMDggMTMuODI2ODMzIC43NjEyMDQ1NyAxNC4xMjk0MTU5IC44ODY1MzgxIDE0LjQyNTEyNyAxLjAyNjM5OSAxNC43MTM5NjcgMS4xODA3ODcyIDE1LjAwMjgwOCAxLjMzNTE3NTQgMTUuMjgzMzg2IDEuNTAzMzQ3NSAxNS41NTU3MDEgMS42ODUzMDM2IDE1LjgyODAxOCAxLjg2NzI1OTkgMTYuMDkwNzYyIDIuMDYyMTIzOCAxNi4zNDM5MzIgMi4yNjk4OTU2IDE2LjU5NzEwNCAyLjQ3NzY2NyAxNi44Mzk0ODIgMi42OTczNDYgMTcuMDcxMDY2IDIuOTI4OTMyIDE3LjMwMjY1MyAzLjE2MDUxODIgMTcuNTIyMzMyIDMuNDAyODk2NSAxNy43MzAxIDMuNjU2MDY2NyAxNy45Mzc4NzQgMy45MDkyMzcyIDE4LjEzMjczNyA0LjE3MTk4MSAxOC4zMTQ2OTIgNC40NDQyOTc1IDE4LjQ5NjY0OSA0LjcxNjYxNCAxOC42NjQ4MjIgNC45OTcxOTI2IDE4LjgxOTIxIDUuMjg2MDMyIDE4Ljk3MzU5OSA1LjU3NDg3MiAxOS4xMTM0NTkgNS44NzA1ODMgMTkuMjM4NzkzIDYuMTczMTY1IDE5LjM2NDEyNyA2LjQ3NTc0NyAxOS40NzQzMyA2Ljc4Mzc0MyAxOS41Njk0MDMgNy4wOTcxNTI5IDE5LjY2NDQ3NSA3LjQxMDU2MyAxOS43NDM5NTYgNy43Mjc4NzcgMTkuODA3ODUgOC4wNDkwOTYgMTkuODcxNzQ1IDguMzcwMzE2IDE5LjkxOTc0NSA4LjY5Mzg5MyAxOS45NTE4NDggOS4wMTk4MjkgMTkuOTgzOTUgOS4zNDU3NjQgMjAuMDAwMDAyIDkuNjcyNDg4IDIwIDEwWiIgZmlsbD0iI2ZmZmRmOSIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwXzkpIj4KPGc+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwXzEwKSI+Cjx1c2UgZGF0YS10ZXh0PSJhIiB4bGluazpocmVmPSIjZm9udF8xMV82OCIgdHJhbnNmb3JtPSJtYXRyaXgoNTM2LjU0MTc3LDAsMCwtNTM2LjU0MTc3LDE5NC42Nzk2Niw1NTMuNzg1NSkiLz4KPC9nPgo8L2c+CjwvZz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMCw4MTcuOTIpIiBkPSJNMTQxLjkxOTYgMTQ5LjUxODA3SDY2OC4wODA0N1Y2NzYuMzIxOTlIMTQxLjkxOTZaIiBmaWxsLW9wYWNpdHk9IjAiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMCw4MTcuOTIpIiBkPSJNNTQ5LjYwOTkgMjY1LjE0MDQ1SDYxMS4xMDk5VjMyNi42NDA0NUg1NDkuNjA5OVoiIGZpbGwtb3BhY2l0eT0iMCIvPgo8L2c+Cjwvc3ZnPgo="><style>/* Appucate App Shell: UI-Anatomie nach LearnTix; Wortmarken bleiben separat. */
+:root{--app-font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Segoe UI",system-ui,sans-serif;--font:var(--app-font);--app-ui-bg:#f5f5f7;--app-ui-ink:#1d1d1f;--app-ui-muted:#55565b;--app-ui-line:#e4e4e8;--app-ui-card:#fff;--app-ui-accent:#465d45;--app-ui-accent-wash:#e8eee6;--app-ui-width:80rem;--app-ui-gutter:clamp(.85rem,3vw,1.5rem);--app-ui-radius:1rem}
+.appucate-shell{position:sticky;top:0;z-index:25;background:rgba(255,255,255,.97);color:var(--app-ui-ink);border-bottom:1px solid var(--app-ui-line);font-family:var(--app-font);box-shadow:0 2px 6px #1d1d1f06}
+.appucate-shell-inner,.appucate-shell-tabs-inner{max-width:var(--app-ui-width);margin-inline:auto;padding-inline:var(--app-ui-gutter)}
+.appucate-shell-inner{display:flex;align-items:center;justify-content:space-between;gap:.45rem 1rem;min-height:4.7rem;padding-block:.7rem;flex-wrap:wrap}
+.appucate-identity{display:flex;align-items:center;gap:.75rem;min-width:0}.appucate-identity img{width:3rem;height:3rem;display:block;flex:none;border-radius:.72rem;object-fit:contain}
+.appucate-shell .appucate-title{display:block;color:var(--app-ui-ink);font:800 clamp(1.25rem,3vw,1.5rem)/1.07 var(--app-font);letter-spacing:-.043em;margin:0}.appucate-tagline{color:var(--app-ui-muted);font:600 .85rem/1.35 var(--app-font);margin:.22rem 0 0}
+.appucate-actions{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin-left:auto}
+.appucate-actions :is(.appucate-action,summary,.pill){border-radius:999px;font:750 .825rem/1.15 var(--app-font);gap:.4rem;min-height:44px;padding:.55rem .9rem;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.appucate-actions :is(.appucate-action,summary){color:var(--app-ui-ink);background:white;border:1px solid var(--app-ui-line);cursor:pointer}
+.appucate-actions .pill{min-height:1.75rem;background:#f0f0f2;color:#393a3d;border:1px solid #e6e6e9}.appucate-actions .pill.live{background:var(--app-ui-accent-wash);color:#284333}
+.appucate-switcher{position:relative}.appucate-switcher summary{list-style:none}.appucate-switcher summary::-webkit-details-marker{display:none}.appucate-switcher summary img{width:1.15rem;height:1.15rem;border-radius:.25rem}
+.appucate-switcher-menu{position:absolute;right:0;top:calc(100% + .35rem);width:min(16rem,calc(100vw - 2*var(--app-ui-gutter)));z-index:2;padding:.35rem;border:1px solid var(--app-ui-line);background:#fff;box-shadow:0 12px 30px #1d1d1f16;border-radius:.9rem;display:grid;gap:.1rem}
+.appucate-switcher-menu a{min-height:44px;display:flex;align-items:center;padding:.5rem .75rem;border-radius:.55rem;text-decoration:none;color:var(--app-ui-ink);font-size:.875rem;font-weight:650}.appucate-switcher-menu :is(a:hover,[aria-current]){background:var(--app-ui-accent-wash)}
+.appucate-shell-tabs{border-top:1px solid #f1f1f3}.appucate-shell-tabs-inner{display:flex;align-items:center;gap:.32rem;padding-block:.36rem;overflow-x:auto;scrollbar-width:thin}
+.appucate-shell-tabs-inner .tab{font:700 .875rem/1.05 var(--app-font);color:var(--app-ui-ink);background:none;border:1px solid transparent;min-height:44px;padding:.5rem .86rem;border-radius:999px;white-space:nowrap;flex:none}
+.appucate-shell-tabs-inner .tab:hover:not(.active){background:#f2f2f4}.appucate-shell-tabs-inner .tab.active{color:var(--app-ui-ink);background:var(--app-ui-accent-wash);border-color:#dbe4d9}
+.appucate-shell-tabs[hidden]{display:none}
+.appucate-shell :focus-visible{outline:2px solid var(--app-ui-accent);outline-offset:2px}
+@media(max-width:620px){.appucate-shell-inner{min-height:3.85rem}.appucate-identity img{width:2.55rem;height:2.55rem}.appucate-tagline{font-size:.78rem}.appucate-actions{gap:.35rem}.appucate-actions :is(.appucate-action,summary){padding-inline:.58rem}}
+@media(print){.appucate-shell{position:static}}
+.appucate-shell .appucate-hub-wordmark{width:7.7rem;height:auto;border-radius:0}
+body.suite:has(>.appucate-shell){background:var(--app-ui-bg);color:var(--app-ui-ink)}.suite:has(>.appucate-shell) .tile{background:var(--app-ui-card);border-color:var(--app-ui-line);box-shadow:0 2px 5px #1d1d1f06}.suite:has(>.appucate-shell) .tile:hover{border-color:var(--shade)}.suite:has(>.appucate-shell) .intro p{color:var(--app-ui-muted)}
+body.appucate-team{background:var(--app-ui-bg);color:var(--app-ui-ink);--border:var(--app-ui-line);--shadow:0 3px 10px #1d1d1f08}
+.appucate-team .app{max-width:var(--app-ui-width);padding:clamp(.8rem,2.1vw,1.5rem) var(--app-ui-gutter);min-height:0;gap:1rem}.appucate-team .app .card{background:var(--app-ui-card);border-color:var(--app-ui-line);border-radius:var(--app-ui-radius);padding:clamp(.9rem,2vw,1.25rem)}.appucate-team .app .card h2{color:var(--app-ui-ink);font-size:clamp(1.05rem,2vw,1.2rem);line-height:1.23;letter-spacing:-.022em}.appucate-team .app .card h3{line-height:1.25}.appucate-team .app button.primary{background:#465d45;border-radius:999px;min-height:44px}.appucate-team .app :is(input:not([type=checkbox]),select,textarea){border-radius:.7rem;border-color:var(--app-ui-line);color:var(--app-ui-ink)}.appucate-team .app .notice{background:#f3f5f2}
+</style><style>/* Teamsport-specific layout on top of the shared Appucate shell. */
+.appucate-team,
+.teamsport-legal {
+  --app-ui-accent: #465d45;
+  --app-ui-accent-wash: #e8eee6;
+}
+
+.appucate-team > .appucate-shell {
+  padding: 0;
+  display: block;
+  border: 0;
+  border-bottom: 1px solid var(--app-ui-line);
+  border-radius: 0;
+}
+
+.appucate-shell .appucate-actions :is(.appucate-action, summary) {
+  min-height: 42px;
+  border-radius: 14px;
+}
+
+.appucate-actions summary:hover,
+.appucate-actions .appucate-action:hover {
+  background: var(--app-ui-bg);
+}
+
+.switcher-chevron {
+  width: .43rem;
+  height: .43rem;
+  margin: -.2rem .12rem 0;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.appucate-switcher[open] .switcher-chevron {
+  transform: translateY(.16rem) rotate(225deg);
+}
+
+.appucate-switcher-menu {
+  max-height: min(24rem, 55vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.appucate-switcher-menu a {
+  gap: .65rem;
+}
+
+.appucate-switcher-menu img {
+  flex: none;
+  border-radius: .3rem;
+  object-fit: contain;
+}
+
+.appucate-team .appucate-shell-tabs-inner .tab.active {
+  background: var(--app-ui-accent-wash);
+  color: var(--app-ui-ink);
+}
+
+.appucate-team .main {
+  grid-template-columns: minmax(0, 22.5rem) minmax(0, 1fr);
+  align-items: start;
+}
+
+.appucate-team .app .row > :is(input, select) {
+  min-height: 42px;
+}
+
+.appucate-team .app button:not(.small) {
+  min-height: 44px;
+  border-radius: 14px;
+}
+
+.appucate-team .app button.small {
+  min-height: 36px;
+}
+
+.appucate-team .app .card :is(h2, h3) {
+  overflow-wrap: anywhere;
+}
+
+#offlineLaunchNote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin: 0;
+  padding: .2rem .85rem;
+  border: 1px solid #dbe4d9;
+}
+
+#offlineLaunchNote a,
+.suite-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-underline-offset: .2em;
+}
+
+.appucate-team > .suite-footer,
+.teamsport-legal > .suite-footer {
+  max-width: var(--app-ui-width);
+  padding: .35rem var(--app-ui-gutter) 1rem;
+  font-family: var(--app-font);
+}
+
+body.teamsport-legal {
+  background: var(--app-ui-bg);
+  color: var(--app-ui-ink);
+  overflow-wrap: anywhere;
+}
+
+.teamsport-legal .suite-legal {
+  padding-block: 1.5rem;
+}
+
+.teamsport-legal .suite-legal h1 {
+  margin-block: .4rem 1.35rem;
+}
+
+.teamsport-legal .suite-footer [aria-current] {
+  font-weight: 750;
+}
+
+@media (max-width: 1000px) {
+  .appucate-team .main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .appucate-shell .appucate-actions :is(.appucate-action, summary) {
+    min-height: 44px;
+  }
+
+  .appucate-shell-inner {
+    column-gap: .5rem;
+  }
+
+  .appucate-team .app button.small {
+    min-height: 44px;
+  }
+
+  #offlineLaunchNote {
+    padding-top: .55rem;
+  }
+}
+
+/* Settings and workspace rhythm shared with the MOTAXIS interface. */
+.appucate-team {
+  color-scheme: only light;
+  --team-panel-gap: clamp(.85rem, 1.65vw, 1.25rem);
+  --team-control-height: 46px;
+  --team-accent-border: #b7c8b6;
+  --team-field-background: #fff;
+  --green: var(--app-ui-accent);
+  --green-dark: #354c34;
+}
+
+.appucate-team .appucate-shell { background: #fff; }
+.appucate-team .appucate-shell-inner { min-height: 4.5rem; }
+.appucate-team .appucate-shell-tabs-inner { gap: .25rem; padding-block: .45rem; }
+.appucate-team .appucate-shell-tabs-inner .tab {
+  font-size: .875rem;
+  line-height: 1.2;
+  box-shadow: none;
+}
+.appucate-team .appucate-shell-tabs-inner .tab.active {
+  background: var(--app-ui-accent-wash);
+  border-color: var(--team-accent-border);
+  color: #2f4730;
+}
+.appucate-team .appucate-switcher[open] summary {
+  background: var(--app-ui-accent-wash);
+  border-color: var(--team-accent-border);
+}
+.appucate-team #modePill { max-width: 13rem; overflow-wrap: anywhere; }
+.appucate-team .app > .grid, .appucate-team .main > .grid {
+  gap: var(--team-panel-gap);
+  min-width: 0;
+}
+.appucate-team .main { grid-template-columns: minmax(21rem, 25rem) minmax(0, 1fr); }
+.appucate-team .app .card {
+  padding: clamp(1rem, 2vw, 1.5rem);
+  box-shadow: 0 2px 6px #1d1d1f06;
+  min-width: 0;
+}
+.appucate-team .app .card h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.15rem, 1.7vw, 1.35rem);
+  line-height: 1.25;
+}
+.appucate-team .app .card h3 {
+  color: var(--app-ui-ink);
+  font-size: 1rem;
+  text-transform: none;
+  letter-spacing: -.015em;
+  margin: 1rem 0 .55rem;
+}
+.appucate-team .app { line-height: 1.48; }
+.appucate-team .app .muted { font-size: .875rem; line-height: 1.48; color: var(--app-ui-muted); }
+
+.appucate-team .app :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]), select, textarea) {
+  font-size: 1rem;
+  line-height: 1.25;
+  min-height: var(--team-control-height);
+  padding: .65rem .75rem;
+  border-radius: .7rem;
+  background: var(--team-field-background);
+}
+.appucate-team .app :is(input[type=checkbox],input[type=radio]) { accent-color: var(--app-ui-accent); }
+.appucate-team .app textarea { min-height: 5.5rem; line-height: 1.45; }
+.appucate-team .app button {
+  line-height: 1.25;
+  font-size: .875rem;
+  overflow-wrap: anywhere;
+}
+.appucate-team .app button.primary { min-height: var(--team-control-height); border-radius: .8rem; }
+.appucate-team .app button.ghost {
+  background: #f5f6f7;
+  border: 1px solid var(--app-ui-line);
+  color: var(--app-ui-ink);
+}
+.appucate-team .app button.small { font-size: .8125rem; }
+.appucate-team :focus-visible { outline: 2px solid #416446; }
+.appucate-team .app :is(input,textarea,select):focus {
+  border-color: var(--team-accent-border);
+  box-shadow: 0 0 0 3px var(--app-ui-accent-wash);
+}
+
+.team-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr));
+  align-items: end;
+  gap: .95rem .75rem;
+}
+.team-control {
+  display: grid;
+  gap: .35rem;
+  min-width: 0;
+  color: var(--app-ui-muted);
+  font-size: .875rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.team-control > :is(input, select, textarea) { width: 100%; }
+.team-form-block { display: grid; gap: .65rem; margin-block: 1rem; }
+.team-form-block > button { justify-self: start; }
+.team-setup-card > .primary { margin-block-start: 1rem; }
+.manual-pairing {
+  margin-top: .75rem;
+  border: 1px solid var(--app-ui-line);
+  border-radius: .75rem;
+  padding: .75rem;
+}
+.pairing-controls {
+  padding-block-start: .9rem;
+  margin-block-end: 0;
+  border-top: 1px solid var(--app-ui-line);
+}
+.appucate-team .app .pairing-controls h3 { margin: 0; }
+.appucate-team .app .pairing-grid > button { min-height: var(--team-control-height); }
+.setup-note { margin: .75rem 0 0; }
+
+.appucate-team .app .tool-page > h2 { margin-bottom: .35rem; }
+.appucate-team .tool-page > h2 + p { margin: 0 0 1rem; color: var(--app-ui-muted); }
+.appucate-team .tool-fields { align-items: start; gap: .9rem 1rem; }
+.appucate-team .tool-fields > label { margin: 0; }
+.appucate-team .tool-fields label { font-size: .875rem; line-height: 1.3; }
+.appucate-team .tool-page .tool-options label { min-height: 44px; align-items: center; }
+.appucate-team .tool-page .tool-options label input { flex: none; }
+.appucate-team .app .global-clock,
+.appucate-team .app .manual-pairing { background: var(--app-ui-bg); border-color: var(--app-ui-line); }
+.appucate-team .app :is(.field,.field-head,.team-head) { border-color: var(--app-ui-line); }
+.appucate-team .app .field-head { background: var(--app-ui-bg); }
+.appucate-team .app .timer { color: #344c35; }
+.appucate-team .app .team-head { overflow-wrap: anywhere; }
+
+@media (max-width: 860px) {
+  .appucate-team .main { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .appucate-team > .appucate-shell { position: static; }
+  .appucate-team .appucate-shell-inner { min-height: 3.85rem; flex-wrap: nowrap; gap: .4rem; }
+  .appucate-team .appucate-identity { gap: .5rem; }
+  .appucate-team .appucate-identity img { width: 2.2rem; height: 2.2rem; }
+  .appucate-team .appucate-title { font-size: clamp(1rem, 4.45vw, 1.25rem); }
+  .appucate-team .appucate-tagline { font-size: .72rem; }
+  .appucate-team .appucate-actions { flex: none; flex-wrap: nowrap; }
+  .appucate-team #modePill { display: none; }
+  .appucate-team .appucate-shell-tabs-inner .tab { font-size: .8125rem; padding-inline: .65rem; }
+}
+
+.appucate-switcher-menu .appucate-hub-link { background: var(--app-ui-bg); margin-bottom: .2rem; }
+</style></head><body class="suite teamsport-legal"><header class="appucate-shell">
+  <div class="appucate-shell-inner">
+    <div class="appucate-identity">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjNDY1ZDQ1Ii8+CiAgPHBhdGggZmlsbD0iI2ZmZjllZSIgZD0iTTM3IDI0aDQuNWE4LjUgOC41IDAgMCAwIDE3IDBINjNsMTcgMTAuNS04LjUgMTUtOC00LjVWNzZoLTI3VjQ1bC04IDQuNS04LjUtMTV6Ii8+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MSIgcj0iNS42IiBmaWxsPSIjZmY3ODVmIi8+Cjwvc3ZnPgo=" width="48" height="48" alt="">
+      <div><p class="appucate-title">Teamsport-Assistent</p><p class="appucate-tagline">Appucate</p></div>
+    </div>
+    <div class="appucate-actions"><a class="appucate-action" href="./">Zur App</a></div>
+  </div>
+</header><main class="suite-legal"><h1>Datenschutz</h1><h2>Verantwortlicher für diese Webseite</h2><p>Robin Winters<br>Bahnstraße 8 · 55128 Mainz · Deutschland<br><a href="mailto:winters.fotoundfilm@gmail.com">winters.fotoundfilm@gmail.com</a></p><h2>Aufruf der Webseite</h2><p>Unser über Coolify verwalteter Webserver in Nürnberg verarbeitet technische Verbindungsdaten (insbesondere IP-Adresse und angeforderte Ressource), um die Seite verschlüsselt auszuliefern und den Betrieb zu sichern. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. In der App ist kein Tracking eingebaut. Der Webserver dieser Anwendung schreibt kein Zugriffsprotokoll; für den Betrieb des Servers können technische Fehlerdaten anfallen.</p><h2>Teameinteilung, Spielmodus und Drehrad</h2>
+<p>Die App verarbeitet eingegebene Namen oder Kürzel, Anwesenheit, Stärkeeinstufungen und optionale Angaben zur Gruppenbildung im Browser. Das gilt auch für die lokalen Spielstände, ausgewählte Beteiligungsbeobachtungen, Regelkarten und eigene Drehrad-Einträge. Klassenlisten, der aktuelle Arbeitsstand und Einstellungen können im Speicher dieses Browsers abgelegt werden. Bei der lokalen Nutzung gehen diese Einträge und Ergebnisse weder an den Webserver noch an andere Geräte.</p>
+<h2>Speichern und löschen</h2>
+<p>Gespeicherte Klassen lassen sich unter „Lehrkraft“ löschen. Die Website-Daten im Browser zu löschen entfernt auch den aktiven Arbeitsstand und weitere Einstellungen dieser App auf dem benutzten Gerät. Auf gemeinsam genutzten Geräten sind Kürzel oder Nummern sinnvoll. Beim Einsatz im Unterricht legt die zuständige Stelle Zweck und Rechtsgrundlage für den Umgang mit Schülerdaten fest.</p>
+<h2>Live-Sitzungen und QR-Beitritt</h2>
+<p>Teameinteilung und Drehrad auf der Startseite laufen lokal ohne Nutzerkonto. „Live &amp; QR“ öffnet die bisherige Live-Ansicht. Wenn dort ein Raum erstellt oder betreten wird, verbindet sich die Ansicht mit Google Firebase. Beim Anlegen eines Live-Raums überträgt die Ansicht die eingetragenen Klassen- und Spielinformationen einschließlich der Teilnehmerliste an Firebase. Verwende für Live-Räume Kürzel oder Nummern und lösche den Raum nach der Nutzung.</p>
+<h2>Verlinkte Apps</h2><p>Andere Angebote werden erst beim Öffnen eines Links aufgerufen. Dort gelten die Datenschutzhinweise des jeweiligen Angebots.</p><h2>Kontakt</h2><p>Bei E-Mail-Anfragen verarbeiten wir die übermittelten Daten zur Beantwortung (Art. 6 Abs. 1 lit. f DSGVO, bei Vertragsanbahnung lit. b). Wir löschen sie, sobald der Vorgang abgeschlossen ist und keine Aufbewahrungspflicht oder andere berechtigte Gründe entgegenstehen.</p><h2>Ihre Rechte</h2><p>Je nach Voraussetzungen haben Sie Rechte auf Auskunft, Berichtigung, Löschung und Einschränkung sowie ein Widerspruchsrecht gegen Verarbeitungen nach Art. 6 Abs. 1 lit. f DSGVO. Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren, etwa beim <a href="https://www.datenschutz.rlp.de/">LfDI Rheinland-Pfalz</a>.</p></main><footer class="suite-footer">
+  <nav aria-label="Rechtliche Informationen">
+    <a href="./impressum.html">Impressum</a>
+    <a href="./datenschutz.html" aria-current="page">Datenschutz</a>
+  </nav>
+</footer></body></html>
